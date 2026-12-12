@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp
+  labels:
+    app: webapp
+    type: front-end
+spec:
+  serviceAccountName: my-service-account  # Attach the service account
+  containers:
+    - name: nginx-container
+      image: nginx
