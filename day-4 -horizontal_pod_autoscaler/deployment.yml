@@ -4,7 +4,7 @@ metadata:
   name: deployment-hpa
   namespace: default
 spec:
-#  replicas: 1
+#  replicas: 1      ###disabled replicas to 0 to test HPA or commented out to test HPA in argocd to avoid conflict with argocd deployment like sync issues
   selector: 
     matchLabels:
       clr: black 
