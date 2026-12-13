@@ -14,8 +14,8 @@ spec:
          clr: black 
      spec: 
        containers:
-       - name: containers-swigy
-         image: kaltompe123/swigy-img 
+       - name: containers-nginx
+         image: nginx
          ports:
          - containerPort: 80 
          resources:
