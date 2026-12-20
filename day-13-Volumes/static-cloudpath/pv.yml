@@ -10,7 +10,7 @@ spec:
   csi:
     driver: ebs.csi.aws.com
     fsType: ext4
-    volumeHandle: vol-01c9610b482742beb   ##this ebs volume should be created in same zone as the nodes If not, pod will be in pending state.
+    volumeHandle: vol-0c0e8ddd5daec2880  ##this ebs volume should be created in same zone as the nodes If not, pod will be in pending state.
   # nodeAffinity:
   #   required:
   #     nodeSelectorTerms:
@@ -21,3 +21,23 @@ spec:
   #               - ap-south-1a
   #               - ap-south-1b
   #               - ap-south-1c
+
+  ##make sure to create the ebs volume in same zone as the nodes. If not, pod will be in pending state. also addon for ebs.csi.aws.com should be installed in the cluster. 
+  # and oidc provider should be enabled in the cluster. If not, pod will be in pending state. volume should not be multi-attach. If not, pod will be in pending state. volume should not be encrypted. If not, pod will be in pending state. volume should not be in-use by another pod. If not, pod will be in pending state. volume should not be deleted. If not, pod will be in pending state. volume should not be detached from the node. If not, pod will be in pending state. volume should not be attached to another node. If not, pod will be in pending state. volume should not be in a different availability zone than the node. If not, pod will be in pending state.
+
+#add add-on EBS CSI driver to the cluster and provide the IAM role to the service account.
+#  eksctl utils associate-iam-oidc-provider \
+#  --cluster mycluster \
+#  --region us-east-1 \
+#  --approve
+  
+  
+#eksctl create iamserviceaccount \
+#--cluster mycluster \
+#--region us-east-1 \
+#--namespace kube-system \
+#--name ebs-csi-controller-sa \
+#--role-name AmazonEKS_EBS_CSI_DriverRole \
+#--attach-policy-arn arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy \
+#--role-only \
+#--approve
